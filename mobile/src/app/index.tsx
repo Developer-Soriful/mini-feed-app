@@ -1,11 +1,26 @@
-import { Text, View, StyleSheet } from "react-native";
+import React from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { Redirect } from "expo-router";
+import { useAuth } from "../providers/AuthProvider";
+import { useTheme } from "../providers/ThemeProvider";
 
 export default function Index() {
-  return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
-  );
+  const { token, loading } = useAuth();
+  const { colors } = useTheme();
+
+  if (loading) {
+    return (
+      <View style={[styles.container, { backgroundColor: colors.background }]}>
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+
+  if (token) {
+    return <Redirect href={"/(tabs)" as any} />;
+  }
+
+  return <Redirect href={"/(auth)/login" as any} />;
 }
 
 const styles = StyleSheet.create({
