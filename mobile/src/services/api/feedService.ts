@@ -12,7 +12,7 @@ export interface Post {
   author: PostAuthor;
   likesCount: number;
   commentsCount: number;
-  isLiked: boolean;   // persisted: true if the requesting user has liked this post
+  isLiked: boolean;
   createdAt: string;
   updatedAt: string;
 }

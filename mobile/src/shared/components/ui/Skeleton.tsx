@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { Animated, ViewStyle, StyleSheet } from "react-native";
+import { Animated, ViewStyle } from "react-native";
 import { useTheme } from "../../../providers/ThemeProvider";
 
 interface SkeletonProps {
